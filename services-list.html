@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAConnect - All Services List</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2e6bdc;
+      --primary-dark: #1a56c7;
+      --secondary: #14a800;
+      --accent: #ff6b00;
+      --dark: #222;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --border-radius: 8px;
+      --box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: white;
+      color: var(--dark);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Header Styles */
+    header {
+      background-color: white;
+      box-shadow: var(--box-shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .search-bar {
+      display: flex;
+      flex-grow: 1;
+      max-width: 500px;
+      margin: 0 2rem;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--light-gray);
+      border-radius: var(--border-radius) 0 0 var(--border-radius);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-bar button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0 1rem;
+      border-radius: 0 var(--border-radius) var(--border-radius) 0;
+      cursor: pointer;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(46, 107, 220, 0.1);
+    }
+
+    .btn-success {
+      background-color: var(--secondary);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background-color: #128a00;
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background-color: #c82333;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      color: var(--dark);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background-color: var(--light);
+      border-radius: var(--border-radius);
+    }
+
+    .filter-select {
+      padding: 0.5rem;
+      border: 1px solid var(--light-gray);
+      border-radius: var(--border-radius);
+      background-color: white;
+    }
+
+    /* Services List */
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .service-item {
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 1.5rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid var(--light-gray);
+    }
+
+    .service-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .service-image {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .service-details {
+      flex-grow: 1;
+    }
+
+    .service-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .service-provider {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--gray);
+    }
+
+    .provider-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .provider-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .service-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--warning);
+    }
+
+    .service-description {
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .service-category {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background-color: var(--light);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 150px;
+      text-align: right;
+    }
+
+    .price-main {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--dark);
+    }
+
+    .price-secondary {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    /* Profile Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .profile-modal {
+      background-color: white;
+      border-radius: var(--border-radius);
+      width: 600px;
+      max-width: 95%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .profile-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--light-gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .profile-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .profile-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .profile-tab {
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+    }
+
+    .profile-tab.active {
+      border-bottom-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .profile-content {
+      padding: 1.5rem;
+    }
+
+    .profile-info {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: var(--light-gray);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 2.5rem;
+      position: relative;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .profile-details {
+      flex-grow: 1;
+    }
+
+    .profile-name {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-email {
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .stat-label {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .wallet-balance {
+      background-color: var(--light);
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .balance-amount {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .wallet-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .edit-profile-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    /* WhatsApp Float */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background-color: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 1000;
+      transition: transform 0.3s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* Additional styles for logout */
+    .logout-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .logout-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Service categories */
+    .service-categories {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .category-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      background-color: var(--light);
+      color: var(--dark);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s;
+    }
+
+    .category-btn.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    /* No results */
+    .no-results {
+      text-align: center;
+      padding: 2rem;
+      color: var(--gray);
+    }
+
+    /* Profile avatar initials */
+    .avatar-initials {
+      font-size: 1rem;
+    }
+
+    .profile-avatar-initials {
+      font-size: 2.5rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .search-bar {
+        display: none;
+      }
+      
+      .service-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .service-price {
+        align-items: flex-start;
+        text-align: left;
+        margin-top: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-container {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .filter-bar {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .service-image {
+        width: 100%;
+        height: 200px;
+      }
+      
+      .filter-bar {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+     <div class="nav-links">
+        <a href="dashboard.html" class="nav-link" data-page="services" id="browseServicesLink">Home</a>
+        <a href="#" class="nav-link" data-page="projects">All Services</a>
+        <a href="#" class="nav-link" data-page="messages">Messages</a>
+        <a href="https://wa.me/254748299301" target="_blank">Help</a>
+      </div>
+      
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search for services...">
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </div>
+      
+      <div class="user-menu">
+        <div class="user-avatar" id="userAvatar">
+          <span class="avatar-initials">WM</span>
+          <img src="" alt="User">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" id="mainContent">
+    <div class="page-header">
+      <h1 class="page-title">All Virtual Assistant Services & SMM</h1>
+      <button class="btn btn-primary" id="postJobBtn">Post a Job</button>
+    </div>
+    
+    <!-- Service Categories -->
+    <div class="service-categories">
+      <button class="category-btn active" data-category="">All Categories</button>
+      <button class="category-btn" data-category="Administrative">Administrative</button>
+      <button class="category-btn" data-category="Social Media">Social Media</button>
+      <button class="category-btn" data-category="Customer Service">Customer Service</button>
+      <button class="category-btn" data-category="Data Entry">Data Entry</button>
+      <button class="category-btn" data-category="Content Writing">Content Writing</button>
+      <button class="category-btn" data-category="Graphic Design">Graphic Design</button>
+      <button class="category-btn" data-category="Web Development">Web Development</button>
+      <button class="category-btn" data-category="Digital Marketing">Digital Marketing</button>
+      <button class="category-btn" data-category="E-commerce">E-commerce</button>
+      <button class="category-btn" data-category="Video Editing">Video Editing</button>
+    </div>
+    
+    <div class="filter-bar">
+      <select class="filter-select" id="budgetFilter">
+        <option value="">Any Budget</option>
+        <option value="0-1000">Under KES 1,000</option>
+        <option value="1000-5000">KES 1,000-5,000</option>
+        <option value="5000-10000">KES 5,000-10,000</option>
+        <option value="10000">KES 10,000+</option>
+      </select>
+      
+      <select class="filter-select" id="deliveryFilter">
+        <option value="">Any Delivery Time</option>
+        <option value="24">24 Hours</option>
+        <option value="72">3 Days</option>
+        <option value="168">1 Week</option>
+        <option value="336">2 Weeks</option>
+      </select>
+      
+      <select class="filter-select" id="ratingFilter">
+        <option value="">Any Rating</option>
+        <option value="4.5">4.5+ Stars</option>
+        <option value="4.0">4.0+ Stars</option>
+        <option value="3.5">3.5+ Stars</option>
+      </select>
+    </div>
+    
+    <div class="services-list" id="servicesList">
+      <!-- Service items will be populated by JavaScript -->
+    </div>
+  </main>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/254748299301" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    // Service data with Kenyan providers
+    const services = [
+      // Administrative Services (5)
+      {
+        id: 'va1',
+        title: 'Executive Virtual Assistant',
+        provider: 'Wanjiru Kamau',
+        providerImg: 'https://randomuser.me/api/portraits/women/32.jpg',
+        rating: 4.9,
+        reviews: 128,
+        description: 'Professional executive assistant services including email management, calendar scheduling, and travel arrangements. Based in Nairobi with 5 years experience.',
+        price: 2500,
+        currency: 'KES',
+        usdPrice: 19.23,
+        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Administrative',
+        deliveryTime: 24
+      },
+      {
+        id: 'va2',
+        title: 'Office Administrator',
+        provider: 'James Mwangi',
+        providerImg: 'https://randomuser.me/api/portraits/men/33.jpg',
+        rating: 4.7,
+        reviews: 95,
+        description: 'Comprehensive office administration including document preparation, meeting coordination, and office management.',
+        price: 1800,
+        currency: 'KES',
+        usdPrice: 13.85,
+        image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Administrative',
+        deliveryTime: 48
+      },
+      {
+        id: 'va3',
+        title: 'Personal Assistant',
+        provider: 'Grace Wanjiku',
+        providerImg: 'https://randomuser.me/api/portraits/women/44.jpg',
+        rating: 4.8,
+        reviews: 76,
+        description: 'Dedicated personal assistant for managing your personal and professional tasks with efficiency.',
+        price: 2200,
+        currency: 'KES',
+        usdPrice: 16.92,
+        image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Administrative',
+        deliveryTime: 24
+      },
+      {
+        id: 'va4',
+        title: 'Calendar Management Specialist',
+        provider: 'David Omondi',
+        providerImg: 'https://randomuser.me/api/portraits/men/55.jpg',
+        rating: 4.6,
+        reviews: 62,
+        description: 'Expert calendar management to optimize your schedule and ensure you never miss an important meeting.',
+        price: 1500,
+        currency: 'KES',
+        usdPrice: 11.54,
+        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Administrative',
+        deliveryTime: 24
+      },
+      {
+        id: 'va5',
+        title: 'Email Management Assistant',
+        provider: 'Sarah Atieno',
+        providerImg: 'https://randomuser.me/api/portraits/women/66.jpg',
+        rating: 4.7,
+        reviews: 88,
+        description: 'Professional email management including organization, filtering, and response drafting.',
+        price: 1700,
+        currency: 'KES',
+        usdPrice: 13.08,
+        image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Administrative',
+        deliveryTime: 24
+      },
+      
+      // Social Media Services (5)
+      {
+        id: 'smm1',
+        title: 'Instagram Growth Specialist',
+        provider: 'Grace Wambui',
+        providerImg: 'https://randomuser.me/api/portraits/women/67.jpg',
+        rating: 4.8,
+        reviews: 95,
+        description: 'Increase your Instagram followers organically with engaging content strategies and growth techniques.',
+        price: 2500,
+        currency: 'KES',
+        usdPrice: 19.23,
+        image: 'https://images.unsplash.com/photo-1611262588024-d12430b98920?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Social Media',
+        deliveryTime: 72
+      },
+      {
+        id: 'smm2',
+        title: 'Facebook Ads Manager',
+        provider: 'Brian Kiprop',
+        providerImg: 'https://randomuser.me/api/portraits/men/77.jpg',
+        rating: 4.9,
+        reviews: 112,
+        description: 'Expert Facebook ad creation and management to maximize your ROI and reach your target audience.',
+        price: 3500,
+        currency: 'KES',
+        usdPrice: 26.92,
+        image: 'https://images.unsplash.com/photo-1611162616475-465b9b0a00f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Social Media',
+        deliveryTime: 168
+      },
+      {
+        id: 'smm3',
+        title: 'Twitter Engagement Specialist',
+        provider: 'Lucy Makena',
+        providerImg: 'https://randomuser.me/api/portraits/women/88.jpg',
+        rating: 4.7,
+        reviews: 84,
+        description: 'Increase your Twitter engagement through strategic content planning and community management.',
+        price: 2200,
+        currency: 'KES',
+        usdPrice: 16.92,
+        image: 'https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Social Media',
+        deliveryTime: 72
+      },
+      {
+        id: 'smm4',
+        title: 'LinkedIn Profile Optimizer',
+        provider: 'Mark Otieno',
+        providerImg: 'https://randomuser.me/api/portraits/men/99.jpg',
+        rating: 4.8,
+        reviews: 67,
+        description: 'Professional LinkedIn profile optimization to enhance your professional brand and visibility.',
+        price: 2800,
+        currency: 'KES',
+        usdPrice: 21.54,
+        image: 'https://images.unsplash.com/photo-1611944212129-29977ae1398c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Social Media',
+        deliveryTime: 48
+      },
+      {
+        id: 'smm5',
+        title: 'Social Media Content Creator',
+        provider: 'Esther Njeri',
+        providerImg: 'https://randomuser.me/api/portraits/women/99.jpg',
+        rating: 4.9,
+        reviews: 123,
+        description: 'Creative social media content creation including graphics, captions, and strategy for all platforms.',
+        price: 3200,
+        currency: 'KES',
+        usdPrice: 24.62,
+        image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Social Media',
+        deliveryTime: 72
+      },
+      
+      // Customer Service (5)
+      {
+        id: 'cs1',
+        title: 'Customer Support Representative',
+        provider: 'Omondi Otieno',
+        providerImg: 'https://randomuser.me/api/portraits/men/22.jpg',
+        rating: 4.8,
+        reviews: 176,
+        description: '24/7 customer support services including email, chat, and phone support for your business. Fluent in English and Swahili.',
+        price: 2000,
+        currency: 'KES',
+        usdPrice: 15.38,
+        image: 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Customer Service',
+        deliveryTime: 168
+      },
+      {
+        id: 'cs2',
+        title: 'Live Chat Support Agent',
+        provider: 'Susan Akinyi',
+        providerImg: 'https://randomuser.me/api/portraits/women/23.jpg',
+        rating: 4.7,
+        reviews: 94,
+        description: 'Professional live chat support for your website with quick response times and excellent communication skills.',
+        price: 1800,
+        currency: 'KES',
+        usdPrice: 13.85,
+        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Customer Service',
+        deliveryTime: 24
+      },
+      {
+        id: 'cs3',
+        title: 'Email Support Specialist',
+        provider: 'Peter Mwangi',
+        providerImg: 'https://randomuser.me/api/portraits/men/24.jpg',
+        rating: 4.6,
+        reviews: 87,
+        description: 'Dedicated email support for handling customer inquiries, complaints, and feedback professionally.',
+        price: 1600,
+        currency: 'KES',
+        usdPrice: 12.31,
+        image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Customer Service',
+        deliveryTime: 48
+      },
+      {
+        id: 'cs4',
+        title: 'Call Center Representative',
+        provider: 'Joyce Nyambura',
+        providerImg: 'https://randomuser.me/api/portraits/women/25.jpg',
+        rating: 4.5,
+        reviews: 102,
+        description: 'Professional phone support with excellent communication skills and problem-solving abilities.',
+        price: 1900,
+        currency: 'KES',
+        usdPrice: 14.62,
+        image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Customer Service',
+        deliveryTime: 24
+      },
+      {
+        id: 'cs5',
+        title: 'Customer Success Manager',
+        provider: 'Daniel Kariuki',
+        providerImg: 'https://randomuser.me/api/portraits/men/26.jpg',
+        rating: 4.8,
+        reviews: 78,
+        description: 'Proactive customer success management to ensure client satisfaction and retention.',
+        price: 2500,
+        currency: 'KES',
+        usdPrice: 19.23,
+        image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Customer Service',
+        deliveryTime: 168
+      },
+      
+      // Data Entry (5)
+      {
+        id: 'de1',
+        title: 'Data Entry Specialist',
+        provider: 'Auma Odhiambo',
+        providerImg: 'https://randomuser.me/api/portraits/women/63.jpg',
+        rating: 4.7,
+        reviews: 210,
+        description: 'Accurate and efficient data entry services for your business needs. Excel, Google Sheets, and CRM data entry. Fast turnaround.',
+        price: 1500,
+        currency: 'KES',
+        usdPrice: 11.54,
+        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Data Entry',
+        deliveryTime: 24
+      },
+      {
+        id: 'de2',
+        title: 'Excel Data Processor',
+        provider: 'John Mutua',
+        providerImg: 'https://randomuser.me/api/portraits/men/64.jpg',
+        rating: 4.8,
+        reviews: 145,
+        description: 'Advanced Excel data processing including formulas, pivot tables, and data analysis.',
+        price: 1800,
+        currency: 'KES',
+        usdPrice: 13.85,
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Data Entry',
+        deliveryTime: 48
+      },
+      {
+        id: 'de3',
+        title: 'Web Research Specialist',
+        provider: 'Mary Wanjiru',
+        providerImg: 'https://randomuser.me/api/portraits/women/65.jpg',
+        rating: 4.6,
+        reviews: 98,
+        description: 'Thorough web research and data collection for your business needs with accurate reporting.',
+        price: 1700,
+        currency: 'KES',
+        usdPrice: 13.08,
+        image: 'https://images.unsplash.com/photo-1434626881859-194d67b2b86f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Data Entry',
+        deliveryTime: 72
+      },
+      {
+        id: 'de4',
+        title: 'Database Management',
+        provider: 'Paul Ngugi',
+        providerImg: 'https://randomuser.me/api/portraits/men/66.jpg',
+        rating: 4.7,
+        reviews: 112,
+        description: 'Professional database management including data cleaning, organization, and maintenance.',
+        price: 2200,
+        currency: 'KES',
+        usdPrice: 16.92,
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Data Entry',
+        deliveryTime: 168
+      },
+      {
+        id: 'de5',
+        title: 'Survey Data Entry',
+        provider: 'Nancy Achieng',
+        providerImg: 'https://randomuser.me/api/portraits/women/67.jpg',
+        rating: 4.5,
+        reviews: 87,
+        description: 'Accurate entry of survey data with attention to detail and quality assurance checks.',
+        price: 1400,
+        currency: 'KES',
+        usdPrice: 10.77,
+        image: 'https://images.unsplash.com/photo-1434626881859-194d67b2b86f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Data Entry',
+        deliveryTime: 48
+      },
+      
+      // Content Writing (5)
+      {
+        id: 'cw1',
+        title: 'Content Writer VA',
+        provider: 'Mumbi Wanjiku',
+        providerImg: 'https://randomuser.me/api/portraits/women/51.jpg',
+        rating: 4.9,
+        reviews: 203,
+        description: 'Professional content writing services including blog posts, articles, and website content for your business. Focus on African markets.',
+        price: 4000,
+        currency: 'KES',
+        usdPrice: 30.77,
+        image: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Content Writing',
+        deliveryTime: 168
+      },
+      {
+        id: 'cw2',
+        title: 'Blog Post Writer',
+        provider: 'Samuel Kariuki',
+        providerImg: 'https://randomuser.me/api/portraits/men/52.jpg',
+        rating: 4.8,
+        reviews: 156,
+        description: 'Engaging blog post writing with SEO optimization to drive traffic to your website.',
+        price: 3500,
+        currency: 'KES',
+        usdPrice: 26.92,
+        image: 'https://images.unsplash.com/photo-1546074177-ffdda98d214f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Content Writing',
+        deliveryTime: 72
+      },
+      {
+        id: 'cw3',
+        title: 'Website Content Creator',
+        provider: 'Lydia Wambui',
+        providerImg: 'https://randomuser.me/api/portraits/women/53.jpg',
+        rating: 4.7,
+        reviews: 134,
+        description: 'Compelling website content that converts visitors into customers with clear messaging.',
+        price: 3800,
+        currency: 'KES',
+        usdPrice: 29.23,
+        image: 'https://images.unsplash.com/photo-1546074177-ffdda98d214f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Content Writing',
+        deliveryTime: 168
+      },
+      {
+        id: 'cw4',
+        title: 'Technical Writer',
+        provider: 'Brian Mwangi',
+        providerImg: 'https://randomuser.me/api/portraits/men/54.jpg',
+        rating: 4.9,
+        reviews: 89,
+        description: 'Clear and concise technical writing for manuals, guides, and documentation.',
+        price: 4500,
+        currency: 'KES',
+        usdPrice: 34.62,
+        image: 'https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Content Writing',
+        deliveryTime: 168
+      },
+      {
+        id: 'cw5',
+        title: 'Copywriting Specialist',
+        provider: 'Esther Njeri',
+        providerImg: 'https://randomuser.me/api/portraits/women/55.jpg',
+        rating: 4.8,
+        reviews: 112,
+        description: 'Persuasive copywriting for ads, landing pages, and marketing materials that convert.',
+        price: 4200,
+        currency: 'KES',
+        usdPrice: 32.31,
+        image: 'https://images.unsplash.com/photo-1546074177-ffdda98d214f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Content Writing',
+        deliveryTime: 72
+      },
+      
+      // Graphic Design (5)
+      {
+        id: 'gd1',
+        title: 'Graphic Design VA',
+        provider: 'Atieno Adhiambo',
+        providerImg: 'https://randomuser.me/api/portraits/women/42.jpg',
+        rating: 4.8,
+        reviews: 156,
+        description: 'Creative graphic design services including logos, banners, and social media graphics. Proficient in Adobe Creative Suite.',
+        price: 4500,
+        currency: 'KES',
+        usdPrice: 34.62,
+        image: 'https://images.unsplash.com/photo-1611162616475-465b9b0a00f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Graphic Design',
+        deliveryTime: 72
+      },
+      {
+        id: 'gd2',
+        title: 'Logo Designer',
+        provider: 'Kevin Ochieng',
+        providerImg: 'https://randomuser.me/api/portraits/men/43.jpg',
+        rating: 4.9,
+        reviews: 178,
+        description: 'Professional logo design that captures your brand identity and stands out from competitors.',
+        price: 5000,
+        currency: 'KES',
+        usdPrice: 38.46,
+        image: 'https://images.unsplash.com/photo-1611262588024-d12430b98920?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Graphic Design',
+        deliveryTime: 72
+      },
+      {
+        id: 'gd3',
+        title: 'Social Media Graphics',
+        provider: 'Sharon Wangui',
+        providerImg: 'https://randomuser.me/api/portraits/women/44.jpg',
+        rating: 4.7,
+        reviews: 145,
+        description: 'Eye-catching social media graphics that increase engagement and brand awareness.',
+        price: 3800,
+        currency: 'KES',
+        usdPrice: 29.23,
+        image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Graphic Design',
+        deliveryTime: 48
+      },
+      {
+        id: 'gd4',
+        title: 'Business Card Design',
+        provider: 'Victor Mutua',
+        providerImg: 'https://randomuser.me/api/portraits/men/45.jpg',
+        rating: 4.8,
+        reviews: 98,
+        description: 'Professional business card designs that make a lasting impression.',
+        price: 3000,
+        currency: 'KES',
+        usdPrice: 23.08,
+        image: 'https://images.unsplash.com/photo-1611262588024-d12430b98920?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Graphic Design',
+        deliveryTime: 48
+      },
+      {
+        id: 'gd5',
+        title: 'Infographic Designer',
+        provider: 'Mercy Achieng',
+        providerImg: 'https://randomuser.me/api/portraits/women/46.jpg',
+        rating: 4.7,
+        reviews: 112,
+        description: 'Informative and visually appealing infographics that communicate complex data simply.',
+        price: 4200,
+        currency: 'KES',
+        usdPrice: 32.31,
+        image: 'https://images.unsplash.com/photo-1611162616475-465b9b0a00f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Graphic Design',
+        deliveryTime: 72
+      },
+      
+      // Web Development (5)
+      {
+        id: 'wd1',
+        title: 'Web Development VA',
+        provider: 'Mutua Musyoki',
+        providerImg: 'https://randomuser.me/api/portraits/men/28.jpg',
+        rating: 4.7,
+        reviews: 92,
+        description: 'Website development and maintenance services. Specializes in WordPress, HTML/CSS, and JavaScript. Based in Mombasa.',
+        price: 6000,
+        currency: 'KES',
+        usdPrice: 46.15,
+        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Web Development',
+        deliveryTime: 336
+      },
+      {
+        id: 'wd2',
+        title: 'WordPress Developer',
+        provider: 'Brian Kiprop',
+        providerImg: 'https://randomuser.me/api/portraits/men/29.jpg',
+        rating: 4.8,
+        reviews: 134,
+        description: 'Custom WordPress website development with responsive design and SEO optimization.',
+        price: 6500,
+        currency: 'KES',
+        usdPrice: 50.00,
+        image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Web Development',
+        deliveryTime: 336
+      },
+      {
+        id: 'wd3',
+        title: 'E-commerce Developer',
+        provider: 'Sarah Wanjiru',
+        providerImg: 'https://randomuser.me/api/portraits/women/30.jpg',
+        rating: 4.9,
+        reviews: 156,
+        description: 'Professional e-commerce website development with WooCommerce or Shopify integration.',
+        price: 8000,
+        currency: 'KES',
+        usdPrice: 61.54,
+        image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Web Development',
+        deliveryTime: 336
+      },
+      {
+        id: 'wd4',
+        title: 'Front-End Developer',
+        provider: 'Dennis Omondi',
+        providerImg: 'https://randomuser.me/api/portraits/men/31.jpg',
+        rating: 4.7,
+        reviews: 112,
+        description: 'Front-end development with HTML, CSS, JavaScript and modern frameworks like React.',
+        price: 7000,
+        currency: 'KES',
+        usdPrice: 53.85,
+        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Web Development',
+        deliveryTime: 336
+      },
+      {
+        id: 'wd5',
+        title: 'Website Maintenance',
+        provider: 'Lucy Mumbi',
+        providerImg: 'https://randomuser.me/api/portraits/women/32.jpg',
+        rating: 4.8,
+        reviews: 98,
+        description: 'Ongoing website maintenance including updates, security checks, and performance optimization.',
+        price: 4500,
+        currency: 'KES',
+        usdPrice: 34.62,
+        image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Web Development',
+        deliveryTime: 168
+      },
+      
+      // Digital Marketing (5)
+      {
+        id: 'dm1',
+        title: 'SEO Specialist',
+        provider: 'Mike Kamau',
+        providerImg: 'https://randomuser.me/api/portraits/men/33.jpg',
+        rating: 4.8,
+        reviews: 178,
+        description: 'Comprehensive SEO services to improve your website ranking and organic traffic.',
+        price: 5000,
+        currency: 'KES',
+        usdPrice: 38.46,
+        image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Digital Marketing',
+        deliveryTime: 168
+      },
+      {
+        id: 'dm2',
+        title: 'Google Ads Manager',
+        provider: 'Winnie Akinyi',
+        providerImg: 'https://randomuser.me/api/portraits/women/34.jpg',
+        rating: 4.9,
+        reviews: 145,
+        description: 'Expert Google Ads campaign management to maximize conversions and minimize costs.',
+        price: 5500,
+        currency: 'KES',
+        usdPrice: 42.31,
+        image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Digital Marketing',
+        deliveryTime: 168
+      },
+      {
+        id: 'dm3',
+        title: 'Email Marketing Specialist',
+        provider: 'Pauline Wanjiku',
+        providerImg: 'https://randomuser.me/api/portraits/women/35.jpg',
+        rating: 4.7,
+        reviews: 112,
+        description: 'Effective email marketing campaigns that engage your audience and drive sales.',
+        price: 4500,
+        currency: 'KES',
+        usdPrice: 34.62,
+        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Digital Marketing',
+        deliveryTime: 168
+      },
+      {
+        id: 'dm4',
+        title: 'Content Marketing Strategist',
+        provider: 'Eric Mwangi',
+        providerImg: 'https://randomuser.me/api/portraits/men/36.jpg',
+        rating: 4.8,
+        reviews: 134,
+        description: 'Comprehensive content marketing strategy to attract and retain your target audience.',
+        price: 6000,
+        currency: 'KES',
+        usdPrice: 46.15,
+        image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Digital Marketing',
+        deliveryTime: 168
+      },
+      {
+        id: 'dm5',
+        title: 'Social Media Ads Manager',
+        provider: 'Grace Nyambura',
+        providerImg: 'https://randomuser.me/api/portraits/women/37.jpg',
+        rating: 4.9,
+        reviews: 167,
+        description: 'Professional management of social media ad campaigns across all platforms.',
+        price: 5200,
+        currency: 'KES',
+        usdPrice: 40.00,
+        image: 'https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Digital Marketing',
+        deliveryTime: 168
+      },
+      
+      // E-commerce (5)
+      {
+        id: 'ec1',
+        title: 'E-commerce VA',
+        provider: 'Njeri Muthoni',
+        providerImg: 'https://randomuser.me/api/portraits/women/28.jpg',
+        rating: 4.9,
+        reviews: 142,
+        description: 'Specialized virtual assistant for e-commerce businesses including product listing, order processing, and customer service. Experience with Jumia and Kilimall.',
+        price: 3000,
+        currency: 'KES',
+        usdPrice: 23.08,
+        image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'E-commerce',
+        deliveryTime: 72
+      },
+      {
+        id: 'ec2',
+        title: 'Product Lister',
+        provider: 'Daniel Ochieng',
+        providerImg: 'https://randomuser.me/api/portraits/men/32.jpg',
+        rating: 4.6,
+        reviews: 78,
+        description: 'Professional product listing for e-commerce platforms with SEO optimization and attractive descriptions.',
+        price: 1800,
+        currency: 'KES',
+        usdPrice: 13.85,
+        image: 'https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'E-commerce',
+        deliveryTime: 48
+      },
+      {
+        id: 'ec3',
+        title: 'E-commerce Customer Support',
+        provider: 'Lilian Atieno',
+        providerImg: 'https://randomuser.me/api/portraits/women/33.jpg',
+        rating: 4.8,
+        reviews: 112,
+        description: 'Dedicated customer support for e-commerce businesses including order tracking and returns processing.',
+        price: 2200,
+        currency: 'KES',
+        usdPrice: 16.92,
+        image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'E-commerce',
+        deliveryTime: 24
+      },
+      {
+        id: 'ec4',
+        title: 'Inventory Management',
+        provider: 'Samuel Mwangi',
+        providerImg: 'https://randomuser.me/api/portraits/men/34.jpg',
+        rating: 4.7,
+        reviews: 98,
+        description: 'Professional inventory management including stock tracking and reorder point management.',
+        price: 2500,
+        currency: 'KES',
+        usdPrice: 19.23,
+        image: 'https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'E-commerce',
+        deliveryTime: 168
+      },
+      {
+        id: 'ec5',
+        title: 'E-commerce Marketing',
+        provider: 'Ruth Wambui',
+        providerImg: 'https://randomuser.me/api/portraits/women/35.jpg',
+        rating: 4.8,
+        reviews: 134,
+        description: 'Comprehensive e-commerce marketing including email campaigns, social media, and promotions.',
+        price: 3500,
+        currency: 'KES',
+        usdPrice: 26.92,
+        image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'E-commerce',
+        deliveryTime: 168
+      },
+      
+      // Video Editing (5)
+      {
+        id: 've1',
+        title: 'Video Editor',
+        provider: 'Kevin Omondi',
+        providerImg: 'https://randomuser.me/api/portraits/men/36.jpg',
+        rating: 4.8,
+        reviews: 156,
+        description: 'Professional video editing services including cutting, transitions, and effects.',
+        price: 4500,
+        currency: 'KES',
+        usdPrice: 34.62,
+        image: 'https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Video Editing',
+        deliveryTime: 72
+      },
+      {
+        id: 've2',
+        title: 'YouTube Video Editor',
+        provider: 'Sharon Njeri',
+        providerImg: 'https://randomuser.me/api/portraits/women/37.jpg',
+        rating: 4.9,
+        reviews: 178,
+        description: 'Specialized YouTube video editing including intros, outros, and branding elements.',
+        price: 5000,
+        currency: 'KES',
+        usdPrice: 38.46,
+        image: 'https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Video Editing',
+        deliveryTime: 72
+      },
+      {
+        id: 've3',
+        title: 'Social Media Video Creator',
+        provider: 'Brian Kiprop',
+        providerImg: 'https://randomuser.me/api/portraits/men/38.jpg',
+        rating: 4.7,
+        reviews: 134,
+        description: 'Short-form video content optimized for social media platforms like Instagram and TikTok.',
+        price: 4200,
+        currency: 'KES',
+        usdPrice: 32.31,
+        image: 'https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Video Editing',
+        deliveryTime: 48
+      },
+      {
+        id: 've4',
+        title: 'Corporate Video Editor',
+        provider: 'Grace Wambui',
+        providerImg: 'https://randomuser.me/api/portraits/women/39.jpg',
+        rating: 4.8,
+        reviews: 112,
+        description: 'Professional corporate video editing for presentations, training, and marketing.',
+        price: 4800,
+        currency: 'KES',
+        usdPrice: 36.92,
+        image: 'https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Video Editing',
+        deliveryTime: 72
+      },
+      {
+        id: 've5',
+        title: 'Animation Specialist',
+        provider: 'David Mwangi',
+        providerImg: 'https://randomuser.me/api/portraits/men/40.jpg',
+        rating: 4.9,
+        reviews: 145,
+        description: 'Creative animation services including motion graphics and explainer videos.',
+        price: 6000,
+        currency: 'KES',
+        usdPrice: 46.15,
+        image: 'https://images.unsplash.com/photo-1611605698335-8b1569810432?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+        category: 'Video Editing',
+        deliveryTime: 168
+      }
+    ];
+
+    // Sample messages data
+    const messages = [
+      {
+        id: 'msg1',
+        senderId: 'va2',
+        senderName: 'Kamau Waweru',
+        senderImg: 'https://randomuser.me/api/portraits/men/45.jpg',
+        preview: 'Hi there, I wanted to follow up on the social media project...',
+        time: '10:30 AM',
+        unread: true,
+        thread: [
+          {
+            text: 'Hi Wanjiku, I wanted to follow up on the social media project we discussed. Do you have any questions for me?',
+            time: '10:30 AM',
+            sent: false
+          },
+          {
+            text: 'Also, I wanted to confirm the content calendar schedule we agreed on.',
+            time: '10:31 AM',
+            sent: false
+          },
+          {
+            text: "Hi Kamau, yes I have a few questions. When can we schedule a call to discuss?",
+            time: '11:45 AM',
+            sent: true
+          }
+        ]
+      }
+    ];
+
+ 
+    // DOM Elements
+    const servicesList = document.querySelector('.services-list');
+    const userAvatar = document.getElementById('userAvatar');
+    const searchInput = document.getElementById('searchInput');
+    const budgetFilter = document.getElementById('budgetFilter');
+    const deliveryFilter = document.getElementById('deliveryFilter');
+    const ratingFilter = document.getElementById('ratingFilter');
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Initialize the page
+    function init() {
+      renderServices();
+      
+      // Set up event listeners
+      setupEventListeners();
+    }
+
+    // Render services to the page
+    function renderServices(filteredServices = services) {
+      servicesList.innerHTML = '';
+      
+      if (filteredServices.length === 0) {
+        servicesList.innerHTML = '<p class="no-results">No services match your search criteria.</p>';
+        return;
+      }
+      
+      filteredServices.forEach(service => {
+        const serviceItem = document.createElement('div');
+        serviceItem.className = 'service-item';
+        serviceItem.innerHTML = `
+          <div class="service-image">
+            <img src="${service.image}" alt="${service.title}">
+          </div>
+          <div class="service-details">
+            <span class="service-category">${service.category}</span>
+            <h3 class="service-title">${service.title}</h3>
+            <div class="service-provider">
+              <div class="provider-avatar">
+                <img src="${service.providerImg}" alt="${service.provider}">
+              </div>
+              <span>${service.provider}</span>
+            </div>
+            <div class="service-rating">
+              <i class="fas fa-star"></i>
+              <span>${service.rating}</span>
+              <span>(${service.reviews} reviews)</span>
+            </div>
+            <p class="service-description">${service.description}</p>
+          </div>
+          <div class="service-price">
+            <div class="price-main">${service.currency} ${service.price.toLocaleString()}${service.unit ? ' ' + service.unit : '/hr'}</div>
+            <div class="price-secondary">≈ $${service.usdPrice.toFixed(2)} USD</div>
+            <button class="btn btn-primary" style="margin-top: 0.5rem;">View Details</button>
+          </div>
+        `;
+        
+        servicesList.appendChild(serviceItem);
+      });
+    }
+
+    // Filter services based on search and filters
+    function filterServices() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      const budget = budgetFilter.value;
+      const delivery = deliveryFilter.value;
+      const rating = ratingFilter.value;
+      
+      let filtered = services;
+      
+      // Apply category filter
+      if (selectedCategory) {
+        filtered = filtered.filter(service => service.category === selectedCategory);
+      }
+      
+      // Apply search filter
+      if (searchTerm) {
+        filtered = filtered.filter(service => 
+          service.title.toLowerCase().includes(searchTerm) || 
+          service.description.toLowerCase().includes(searchTerm) ||
+          service.provider.toLowerCase().includes(searchTerm))
+      }
+      
+      // Apply budget filter
+      if (budget) {
+        const [min, max] = budget.split('-').map(Number);
+        if (max) {
+          filtered = filtered.filter(service => service.price >= min && service.price <= max);
+        } else {
+          filtered = filtered.filter(service => service.price >= min);
+        }
+      }
+      
+      // Apply delivery time filter
+      if (delivery) {
+        const hours = Number(delivery);
+        filtered = filtered.filter(service => service.deliveryTime <= hours);
+      }
+      
+      // Apply rating filter
+      if (rating) {
+        const minRating = Number(rating);
+        filtered = filtered.filter(service => service.rating >= minRating);
+      }
+      
+      renderServices(filtered);
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+      // Search and filter events
+      searchInput.addEventListener('input', filterServices);
+      budgetFilter.addEventListener('change', filterServices);
+      deliveryFilter.addEventListener('change', filterServices);
+      ratingFilter.addEventListener('change', filterServices);
+      
+      // Category buttons
+      categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          categoryBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedCategory = btn.dataset.category;
+          filterServices();
+        });
+      });
+      
+      // Logout button
+      logoutBtn.addEventListener('click', () => {
+        if (confirm('Are you sure you want to logout?')) {
+          // Clear user session data
+          localStorage.removeItem('user');
+          // Redirect to login page (for now, just reload) 
+          window.location.href = "index.html";
+        }
+      });
+    }
+
+    // Initialize the app
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

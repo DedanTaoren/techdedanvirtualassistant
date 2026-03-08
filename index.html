@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- All your existing head content remains the same -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechDedan Solutions - Premium Virtual Assistant & SMM Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --secondary: #06b6d4;
+      --accent: #f97316;
+      --dark: #0f172a;
+      --light: #f1f5f9;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --card-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: var(--light);
+      font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 20%);
+      z-index: -1;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      color: var(--secondary);
+      font-size: 2rem;
+      animation: pulse 2s infinite;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--light);
+      border: 2px solid var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(6, 182, 212, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 8rem 2rem 4rem;
+      overflow: hidden;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to right, #f97316, #06b6d4, #4f46e5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 8s ease infinite;
+      background-size: 300% 300%;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      color: #cbd5e1;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .hero-image {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 45%;
+      max-width: 600px;
+      z-index: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Stats Section */
+    .stats {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin: 3rem auto;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-card {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #94a3b8;
+      font-size: 1.1rem;
+    }
+
+    /* Services Section */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .section-title p {
+      color: #94a3b8;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2.5rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border-color: rgba(79, 70, 229, 0.3);
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      color: var(--secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .service-card p {
+      color: #cbd5e1;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .service-link {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .service-link:hover {
+      gap: 1rem;
+    }
+
+    /* Pricing Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .pricing-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.popular {
+      border-color: var(--primary);
+      box-shadow: 0 0 30px rgba(79, 70, 229, 0.3);
+      transform: scale(1.05);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: 1rem;
+      right: -2.5rem;
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem 3rem;
+      font-weight: 600;
+      transform: rotate(45deg);
+    }
+
+    .pricing-card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .price {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: var(--secondary);
+    }
+
+    .price span {
+      font-size: 1.25rem;
+      color: #94a3b8;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+
+    .features-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .features-list li:last-child {
+      border-bottom: none;
+    }
+
+    .features-list li i {
+      color: var(--success);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.1), transparent 40%);
+      z-index: -1;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--secondary);
+    }
+
+    .testimonial-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .testimonial-info h4 {
+      font-size: 1.25rem;
+      color: white;
+      margin-bottom: 0.25rem;
+    }
+
+    .testimonial-info p {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .testimonial-content {
+      color: #cbd5e1;
+      font-style: italic;
+      position: relative;
+    }
+
+    .testimonial-content::before {
+      content: '"';
+      position: absolute;
+      top: -1.5rem;
+      left: -1rem;
+      font-size: 5rem;
+      color: rgba(6, 182, 212, 0.2);
+      font-family: serif;
+    }
+
+    /* How It Works */
+    .process-container {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .process-step {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .step-number {
+      background: var(--primary);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: white;
+    }
+
+    /* Contact Section */
+    .contact {
+      background: linear-gradient(to right, #0f172a, #1e293b);
+      border-radius: 20px;
+      overflow: hidden;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .contact-info {
+      padding: 4rem;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-form {
+      padding: 4rem;
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-info h3 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: white;
+    }
+
+    .contact-details {
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      color: var(--secondary);
+      font-size: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: white;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--secondary);
+    }
+
+    textarea.form-control {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(15, 23, 42, 0.95);
+      padding: 4rem 2rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+    }
+
+    .footer-logo {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-logo i {
+      color: var(--secondary);
+    }
+
+    .footer-about p {
+      color: #94a3b8;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .footer-title {
+      font-size: 1.25rem;
+      color: white;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .footer-title::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--secondary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: #64748b;
+    }
+
+    /* Animations */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Auth Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .modal-content {
+      background: rgba(30, 41, 59, 0.95);
+      max-width: 500px;
+      margin: 5rem auto;
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .close-modal:hover {
+      color: var(--secondary);
+    }
+
+    .modal-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .social-login {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .social-btn.google {
+      background: #4285F4;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #94a3b8;
+    }
+
+    .auth-link {
+      color: var(--secondary);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .auth-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast notifications */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--success);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .hero-content {
+        margin-bottom: 3rem;
+      }
+      
+      .hero-image {
+        position: relative;
+        transform: none;
+        width: 80%;
+        margin: 0 auto;
+      }
+      
+      .hero-buttons {
+        justify-content: center;
+      }
+      
+      .contact {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      
+      .pricing-card.popular {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-container {
+        padding: 1rem;
+      }
+      
+      .hero {
+        padding: 6rem 1rem 3rem;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+      
+      .section {
+        padding: 4rem 1rem;
+      }
+    }
+  </style>
+</head> <!-- ... -->
+<body>
+  <!-- All your existing HTML content remains the same until the script section -->
+  <!-- ... -->
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo">
+        <i class="fas fa-rocket logo-icon"></i>
+        <span>TechDedan Solutions</span>
+      </a>
+      
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-buttons">
+        <a href="#" id="signInBtn" class="btn btn-secondary">Sign In</a>
+        <a href="#" id="signUpBtn" class="btn btn-primary">Get Started</a>
+      </div>
+      
+      <button class="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+        <h1>Premium Virtual Assistant & Social Media Growth Solutions</h1>
+        <p>Scale your business with Africa's leading SMM and executive virtual assistant services. Affordable, professional, and tailored to your specific needs.</p>
+        
+        <div class="hero-buttons">
+          <a href="#pricing" class="btn btn-primary">View Plans</a>
+          <a href="#contact" class="btn btn-secondary">Book Consultation</a>
+        </div>
+      </div>
+      
+      <div class="hero-image" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" alt="Virtual Assistant">
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats" data-aos="fade-up" data-aos-duration="1000">
+      <div class="stat-card">
+        <div class="stat-number">2,500+</div>
+        <div class="stat-label">Satisfied Clients</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Client Retention</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-number">15M+</div>
+        <div class="stat-label">Followers Generated</div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Support Available</div>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Our Premium Services</h2>
+        <p>We offer comprehensive solutions to elevate your digital presence and streamline your operations</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <i class="fas fa-users service-icon"></i>
+          <h3>Social Media Growth</h3>
+          <p>Organic follower growth, engagement boosting, and community building across all major platforms including Instagram, Facebook, Twitter, and TikTok.</p>
+          <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+          <i class="fas fa-headset service-icon"></i>
+          <h3>Executive Virtual Assistant</h3>
+          <p>Professional support for email management, scheduling, CRM administration, research, and report generation.</p>
+          <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+          <i class="fas fa-chart-line service-icon"></i>
+          <h3>Content Strategy & Scheduling</h3>
+          <p>Strategic content planning, creation, and automated scheduling to maintain consistent brand presence.</p>
+          <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+          <i class="fas fa-ad service-icon"></i>
+          <h3>Social Media Advertising</h3>
+          <p>Targeted ad campaigns designed to maximize ROI and reach your ideal audience.</p>
+          <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+          <i class="fas fa-shield-alt service-icon"></i>
+          <h3>Account Security & Management</h3>
+          <p>Comprehensive security protocols and account management to protect your digital assets.</p>
+          <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+          <i class="fas fa-analytics service-icon"></i>
+          <h3>Performance Analytics</h3>
+          <p>Detailed reports and insights to measure growth and optimize your digital strategy.</p>
+          <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing" style="background: rgba(15, 23, 42, 0.5);">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Transparent Pricing</h2>
+        <p>Choose the plan that fits your business needs and budget</p>
+      </div>
+      
+      <div class="pricing-grid">
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="100">
+          <h3>Starter</h3>
+          <div class="price">$199<span>/month</span></div>
+          <ul class="features-list">
+            <li><i class="fas fa-check"></i> Basic Social Media Management</li>
+            <li><i class="fas fa-check"></i> Up to 3 Platforms</li>
+            <li><i class="fas fa-check"></i> 10 Hours VA Support</li>
+            <li><i class="fas fa-check"></i> Monthly Analytics Report</li>
+            <li><i class="fas fa-check"></i> Email Support</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Get Started</a>
+        </div>
+        
+        <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="200">
+          <div class="popular-tag">POPULAR</div>
+          <h3>Growth</h3>
+          <div class="price">$499<span>/month</span></div>
+          <ul class="features-list">
+            <li><i class="fas fa-check"></i> Full Social Media Management</li>
+            <li><i class="fas fa-check"></i> Up to 5 Platforms</li>
+            <li><i class="fas fa-check"></i> 30 Hours VA Support</li>
+            <li><i class="fas fa-check"></i> Bi-weekly Analytics Reports</li>
+            <li><i class="fas fa-check"></i> Content Strategy Development</li>
+            <li><i class="fas fa-check"></i> Priority Support</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Get Started</a>
+        </div>
+        
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="300">
+          <h3>Enterprise</h3>
+          <div class="price">$899<span>/month</span></div>
+          <ul class="features-list">
+            <li><i class="fas fa-check"></i> Comprehensive Social Media Management</li>
+            <li><i class="fas fa-check"></i> Unlimited Platforms</li>
+            <li><i class="fas fa-check"></i> 60 Hours VA Support</li>
+            <li><i class="fas fa-check"></i> Weekly Analytics Reports</li>
+            <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+            <li><i class="fas fa-check"></i> 24/7 Premium Support</li>
+            <li><i class="fas fa-check"></i> Custom Strategy Sessions</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Get Started</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Client Success Stories</h2>
+        <p>Hear what our satisfied clients have to say about our services</p>
+      </div>
+      
+      <div class="testimonials-grid">
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">
+              <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah Johnson">
+            </div>
+            <div class="testimonial-info">
+              <h4>Sarah Johnson</h4>
+              <p>CEO, TechStart Inc</p>
+            </div>
+          </div>
+          <div class="testimonial-content">
+            "Working with TechDedan has transformed our social media presence. Our engagement increased by 300% in just three months, and we've gained thousands of genuine followers. Their virtual assistant service has also freed up so much of my time to focus on core business activities."
+          </div>
+        </div>
+        
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+            </div>
+            <div class="testimonial-info">
+              <h4>Michael Chen</h4>
+              <p>Marketing Director, Global Retail</p>
+            </div>
+          </div>
+          <div class="testimonial-content">
+            "The growth package has been worth every penny. Our TikTok account went from 5k to 150k followers in four months, and the leads we're generating are high-quality. The team is responsive, professional, and truly understands the African market."
+          </div>
+        </div>
+        
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">
+              <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Amina Diallo">
+            </div>
+            <div class="testimonial-info">
+              <h4>Amina Diallo</h4>
+              <p>Entrepreneur, Fashion Brand</p>
+            </div>
+          </div>
+          <div class="testimonial-content">
+            "As a small business owner, I was skeptical about outsourcing, but TechDedan has been a game-changer. Their virtual assistant handles all my scheduling and customer inquiries, while their SMM team tripled my Instagram sales. The personalized approach makes all the difference."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works">
+      <div class="section-title" data-aos="fade-up">
+        <h2>How It Works</h2>
+        <p>Our simple 4-step process to get you started</p>
+      </div>
+      
+      <div class="process-container">
+        <div class="process-step" data-aos="fade-right">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Consultation</h3>
+            <p>We start with a detailed consultation to understand your business goals, target audience, and specific needs.</p>
+          </div>
+        </div>
+        
+        <div class="process-step" data-aos="fade-left">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Custom Strategy</h3>
+            <p>Our experts create a tailored strategy with clear objectives, KPIs, and implementation timeline.</p>
+          </div>
+        </div>
+        
+        <div class="process-step" data-aos="fade-right">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Implementation</h3>
+            <p>Our dedicated team executes the strategy, providing regular updates and performance reports.</p>
+          </div>
+        </div>
+        
+        <div class="process-step" data-aos="fade-left">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Optimization & Growth</h3>
+            <p>We continuously analyze results, optimize strategies, and scale successful tactics for maximum growth.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="section-title" data-aos="fade-up">
+        <h2>Get In Touch</h2>
+        <p>Have questions or ready to get started? We're here to help</p>
+      </div>
+      
+      <div class="contact" data-aos="fade-up">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p>Fill out the form or reach out to us directly using the contact details below.</p>
+          
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt contact-icon"></i>
+              <div>
+                <h4>Our Office</h4>
+                <p>Nairobi, Kenya</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <i class="fas fa-phone-alt contact-icon"></i>
+              <div>
+                <h4>Phone</h4>
+                <p>+254 748299301</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <i class="fas fa-envelope contact-icon"></i>
+              <div>
+                <h4>Email</h4>
+                <p>techdedansolutions@gmail.com</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <i class="fas fa-clock contact-icon"></i>
+              <div>
+                <h4>Working Hours</h4>
+                <p>Monday - Friday: 8AM - 9PM EAT</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form">
+          <form>
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" class="form-control" placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+              <label for="service">Service Interested In</label>
+              <select id="service" class="form-control">
+                <option value="">Select a service</option>
+                <option value="va">Virtual Assistant</option>
+                <option value="smm">Social Media Growth</option>
+                <option value="content">Content Strategy</option>
+                <option value="ads">Social Media Management</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" class="form-control" placeholder="Tell us about your project or needs"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <div class="footer-logo">
+          <i class="fas fa-rocket"></i>
+          <span>TechDedan Solutions</span>
+        </div>
+        <p>Providing premium virtual assistant services and social media growth solutions to businesses across Africa and beyond since 2018.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Services</h3>
+        <ul class="footer-links">
+          <li><a href="#">Virtual Assistant</a></li>
+          <li><a href="#">Social Media Growth</a></li>
+          <li><a href="#">Content Strategy</a></li>
+          <li><a href="#">Social Media Advertising</a></li>
+          <li><a href="#">Account Management</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Company</h3>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Testimonials</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="footer-title">Support</h3>
+        <ul class="footer-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2025 TechDedan Solutions. All Rights Reserved. Registered in Kenya.</p>
+    </div>
+  </footer>
+
+  <!-- Auth Modals -->
+  <div id="signInModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <h2 class="modal-title">Sign In to Your Account</h2>
+      
+      <form class="auth-form" id="signInForm">
+        <div class="form-group">
+          <label for="signInEmail">Email Address</label>
+          <input type="email" id="signInEmail" class="form-control" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="signInPassword">Password</label>
+          <input type="password" id="signInPassword" class="form-control" placeholder="Enter your password" required>
+        </div>
+        
+        <div class="auth-footer">
+          <a href="#" id="forgotPasswordLink" class="auth-link">Forgot your password?</a>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+      
+      <div class="social-login">
+        <p style="text-align: center; color: #94a3b8; margin: 1rem 0;">Or sign in with</p>
+        <button class="social-btn google" id="googleSignInBtn">
+          <i class="fab fa-google"></i> Sign in with Google
+        </button>
+      </div>
+      
+      <div class="auth-footer">
+        <p>Don't have an account? <a href="#" id="showSignUpLink" class="auth-link">Sign Up</a></p>
+      </div>
+    </div>
+  </div>
+  
+  <div id="signUpModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <h2 class="modal-title">Create a New Account</h2>
+      
+      <form class="auth-form" id="signUpForm">
+        <div class="form-group">
+          <label for="signUpName">Full Name</label>
+          <input type="text" id="signUpName" class="form-control" placeholder="Enter your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="signUpEmail">Email Address</label>
+          <input type="email" id="signUpEmail" class="form-control" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="signUpPassword">Password</label>
+          <input type="password" id="signUpPassword" class="form-control" placeholder="Create a password" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="signUpConfirmPassword">Confirm Password</label>
+          <input type="password" id="signUpConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+      
+      <div class="social-login">
+        <p style="text-align: center; color: #94a3b8; margin: 1rem 0;">Or sign up with</p>
+        <button class="social-btn google" id="googleSignUpBtn">
+          <i class="fab fa-google"></i> Sign up with Google
+        </button>
+      </div>
+      
+      <div class="auth-footer">
+        <p>Already have an account? <a href="#" id="showSignInLink" class="auth-link">Sign In</a></p>
+      </div>
+    </div>
+  </div>
+  
+  <div id="resetPasswordModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <h2 class="modal-title">Reset Your Password</h2>
+      
+      <form class="auth-form" id="resetPasswordForm">
+        <div class="form-group">
+          <label for="resetEmail">Email Address</label>
+          <input type="email" id="resetEmail" class="form-control" placeholder="Enter your email" required>
+        </div>
+        
+        <p style="color: #94a3b8; margin-bottom: 1.5rem; font-size: 0.9rem;">
+          Enter your email address and we'll send you a link to reset your password.
+        </p>
+        
+        <button type="submit" class="btn btn-primary">Send Reset Link</button>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Remember your password? <a href="#" id="showSignInFromResetLink" class="auth-link">Sign In</a></p>
+      </div>
+    </div>
+  </div>
+  
+  <div id="changePasswordModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      <h2 class="modal-title">Change Password</h2>
+      
+      <form class="auth-form" id="changePasswordForm">
+        <div class="form-group">
+          <label for="currentPassword">Current Password</label>
+          <input type="password" id="currentPassword" class="form-control" placeholder="Enter current password" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" class="form-control" placeholder="Enter new password" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="confirmNewPassword">Confirm New Password</label>
+          <input type="password" id="confirmNewPassword" class="form-control" placeholder="Confirm new password" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Operation completed successfully!</span>
+  </div>
+
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script>
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCqoyaLykkR8wP72oc0JO4gRya7Ty7PDMw",
+      authDomain: "techdedan-solutions-28b5f.firebaseapp.com",
+      projectId: "techdedan-solutions-28b5f",
+      storageBucket: "techdedan-solutions-28b5f.appspot.com",
+      messagingSenderId: "91676674770",
+      appId: "1:91676674770:web:b6d0f81df7c448abc47b0b"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // Check if this is a logout request
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('logout')) {
+      auth.signOut().then(() => {
+        showToast('You have been logged out successfully');
+      });
+    }
+
+    // DOM Elements
+    const signInBtn = document.getElementById('signInBtn');
+    const signUpBtn = document.getElementById('signUpBtn');
+    const showSignUpLink = document.getElementById('showSignUpLink');
+    const showSignInLink = document.getElementById('showSignInLink');
+    const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+    const showSignInFromResetLink = document.getElementById('showSignInFromResetLink');
+    const googleSignInBtn = document.getElementById('googleSignInBtn');
+    const googleSignUpBtn = document.getElementById('googleSignUpBtn');
+    
+    const modals = {
+      signIn: document.getElementById('signInModal'),
+      signUp: document.getElementById('signUpModal'),
+      resetPassword: document.getElementById('resetPasswordModal'),
+      changePassword: document.getElementById('changePasswordModal')
+    };
+    
+    const forms = {
+      signIn: document.getElementById('signInForm'),
+      signUp: document.getElementById('signUpForm'),
+      resetPassword: document.getElementById('resetPasswordForm'),
+      changePassword: document.getElementById('changePasswordForm')
+    };
+    
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    
+    // Auth state observer
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        // User is signed in - redirect to dashboard
+        window.location.href = "dashboard.html";
+      } else {
+        // User is signed out - stay on index.html
+      }
+    });
+
+    // Modal Functions
+    function openModal(modalName) {
+      // Close all modals first
+      Object.values(modals).forEach(modal => modal.style.display = 'none');
+      
+      // Open the requested modal
+      modals[modalName].style.display = 'block';
+    }
+
+    function closeModal(modalName) {
+      modals[modalName].style.display = 'none';
+    }
+
+    function showToast(message, isError = false) {
+      toastMessage.textContent = message;
+      toast.classList.remove('error');
+      
+      if (isError) {
+        toast.classList.add('error');
+      }
+      
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Event Listeners
+    signInBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal('signIn');
+    });
+
+    signUpBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal('signUp');
+    });
+
+    showSignUpLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeModal('signIn');
+      openModal('signUp');
+    });
+
+    showSignInLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeModal('signUp');
+      openModal('signIn');
+    });
+
+    forgotPasswordLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeModal('signIn');
+      openModal('resetPassword');
+    });
+
+    showSignInFromResetLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      closeModal('resetPassword');
+      openModal('signIn');
+    });
+
+    // Close modals when clicking on close button
+    document.querySelectorAll('.close-modal').forEach(button => {
+      button.addEventListener('click', () => {
+        const modal = button.closest('.modal');
+        modal.style.display = 'none';
+      });
+    });
+
+    // Close modals when clicking outside modal content
+    Object.values(modals).forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+    });
+
+    // Form Submissions
+    forms.signIn.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signInEmail').value;
+      const password = document.getElementById('signInPassword').value;
+      
+      auth.signInWithEmailAndPassword(email, password)
+        .then(() => {
+          showToast('Signed in successfully!');
+          // The auth state observer will handle the redirect
+        })
+        .catch(error => {
+          showToast(error.message, true);
+        });
+    });
+
+    forms.signUp.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signUpName').value;
+      const email = document.getElementById('signUpEmail').value;
+      const password = document.getElementById('signUpPassword').value;
+      const confirmPassword = document.getElementById('signUpConfirmPassword').value;
+      
+      if (password !== confirmPassword) {
+        showToast('Passwords do not match', true);
+        return;
+      }
+      
+      auth.createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          // Update user profile
+          return userCredential.user.updateProfile({
+            displayName: name
+          });
+        })
+        .then(() => {
+          // Show success message
+          showToast('Account created successfully! Please sign in.');
+          
+          // Close sign up modal and open sign in
+          closeModal('signUp');
+          openModal('signIn');
+        })
+        .catch(error => {
+          showToast(error.message, true);
+        });
+    });
+
+    forms.resetPassword.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('resetEmail').value;
+      
+      auth.sendPasswordResetEmail(email)
+        .then(() => {
+          showToast('Password reset email sent. Please check your inbox.');
+          closeModal('resetPassword');
+        })
+        .catch(error => {
+          showToast(error.message, true);
+        });
+    });
+
+    forms.changePassword.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const currentPassword = document.getElementById('currentPassword').value;
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+      const user = auth.currentUser;
+      
+      if (newPassword !== confirmNewPassword) {
+        showToast('New passwords do not match', true);
+        return;
+      }
+      
+      // In a real app, you would need to reauthenticate first
+      showToast('Please sign in again to change your password', true);
+      closeModal('changePassword');
+    });
+
+    // Google Sign In/Up
+    function signInWithGoogle() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      
+      auth.signInWithPopup(provider)
+        .then(() => {
+          showToast('Signed in with Google successfully!');
+        })
+        .catch(error => {
+          showToast(error.message, true);
+        });
+    }
+
+    googleSignInBtn.addEventListener('click', signInWithGoogle);
+    googleSignUpBtn.addEventListener('click', signInWithGoogle);
+
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      easing: 'ease-in-out'
+    });
+    
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+      const nav = document.querySelector('nav ul');
+      nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          
+          // Close mobile menu if open
+          if (window.innerWidth < 768) {
+            document.querySelector('nav ul').style.display = 'none';
+          }
+        }
+      });
+    });
+    
+    // Form submission handling
+    document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Basic validation
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value;
+      
+      if (!name || !email || !service || !message) {
+        showToast('Please fill in all fields', true);
+        return;
+      }
+      
+      // In a real app, you would send this data to your backend
+      showToast('Thank you for your message! We will contact you shortly.');
+      this.reset();
+    });
+    
+    // Animate elements on scroll
+    window.addEventListener('scroll', function() {
+      const scrollPosition = window.scrollY;
+      const hero = document.querySelector('.hero');
+      
+      if (hero) {
+        hero.style.backgroundPosition = `center ${scrollPosition * 0.5}px`;
+      }
+    });
+  </script>
+</body>
+</html>
